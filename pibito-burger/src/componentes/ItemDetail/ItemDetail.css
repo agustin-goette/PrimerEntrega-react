@@ -1,0 +1,17 @@
+.prueba {
+    text-align: center;
+    border: 1px solid #000000;
+    margin: 4rem;
+    display: flex;
+    
+    align-items: center;
+    width: 300px;
+    flex-direction: column;
+    height: 100%;
+}
+
+
+
+img {
+    width: 20vh;
+}
