@@ -1,11 +1,24 @@
+import React, { useEffect, useState } from 'react';
+import { getProductos } from "../../asyncmock";
+import { ItemDetail } from "../itemDetail/itemDetail";
 
+const ItemListContainer = () => {
+    const [productos, setProductos] = useState([]);
 
-const ItemListConteiner = (saludo) => {
-  return (
-   <main>
-    <h2>{saludo.bienvenida}</h2>
-   </main>
-  )
-}
+    useEffect(() => {
+        getProductos().then(res => setProductos(res));
+    }, []);
 
-export default ItemListConteiner
+    return (
+        <div className="tarjetas">
+            {productos.map(prod => (
+                <ItemDetail 
+                    key={prod.id}
+                    {...prod}
+                />
+            ))}
+        </div>
+    );
+};
+
+export default ItemListContainer;
