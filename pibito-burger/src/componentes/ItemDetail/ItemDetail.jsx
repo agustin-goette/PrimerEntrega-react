@@ -1,32 +1,21 @@
-import React, { useState } from 'react'
-import "./ItemDetail.css"
-import ItemDetailConteiner from '../itemDetailConteiner/itemDetailConteiner'
-export const ItemDetail = ({ id, nombre, precio, img }) => {
+import ItemCount from "../ItemCount/ItemCount";
+import { useCart } from "../../context/CartContext";
 
-    const [mostrar, setMostrar] = useState(false);
+const ItemDetail = ({ product }) => {
+  const { addItem } = useCart();
 
-    return (
-        <div>
-            <ul>
-                <li className="prueba">
-                    <h2>{id}</h2>
-                    <h3>{nombre}</h3>
-                    <h3>{precio}</h3>
-                    <img src={img} alt={nombre} width="300" />
-                    <button onClick={() => setMostrar(true)}>
-                        Comprar
-                    </button>
-                </li>
-            </ul>
+  const handleAdd = (cantidad) => {
+    addItem(product, cantidad);
+  };
 
-            {mostrar && (
-                <ItemDetailConteiner
-                    id={id}
-                    nombre={nombre}
-                    precio={precio}
-                    img={img}
-                />
-            )}
-        </div>
-    );
+  return (
+    <div>
+      <h2>{product.nombre}</h2>
+      <p>${product.precio}</p>
+
+      <ItemCount stock={10} onAdd={handleAdd} />
+    </div>
+  );
 };
+
+export default ItemDetail;

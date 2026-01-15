@@ -1,35 +1,21 @@
-import React from 'react'
-import NavBar from './componentes/NavBar/NavBar';
-import ItemListConteiner from './componentes/ItemListConteiner/ItemListConteiner';
-import ItemDetailConteiner from './componentes/itemDetailConteiner/itemDetailConteiner';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route } from "react-router-dom";
+import NavBar from "./componentes/NavBar/NavBar";
+import ItemListContainer from "./componentes/ItemListContainer/ItemListContainer";
+import ItemDetailContainer from "./componentes/ItemDetailContainer/ItemDetailContainer";
+import Cart from "./componentes/Cart/Cart";
 
+function App() {
+  return (
+    <>
+      <NavBar />
 
-
-
-
-
-
-const App = () => {
-
-  return (<>
-
-    <NavBar />
-
-    <ItemListConteiner bienvenida="Bienvenidos a Pibito Burger" />
-
-
-    <ItemDetailConteiner />
-
-    <Routes>
-      <Route path="/" element={<h1>Pibito Burger</h1>} />
-      <Route path="/combos" element={<h1>Combos</h1>} />
-      <Route path="/burgers" element={<h1>Burger</h1>} />
-      <Route path="/bebidas" element={<h1>Bebidas</h1>} />
-      
-    </Routes>
-
-  </>)
+      <Routes>
+        <Route path="/" element={<ItemListContainer />} />
+        <Route path="/item/:id" element={<ItemDetailContainer />} />
+        <Route path="/cart" element={<Cart />} />
+      </Routes>
+    </>
+  );
 }
 
-export default App
+export default App;

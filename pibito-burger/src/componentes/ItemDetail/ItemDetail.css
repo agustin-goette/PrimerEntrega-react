@@ -1,16 +1,4 @@
-.prueba {
-    text-align: center;
-    border: 1px solid #000000;
-    margin: 4rem;
+.tarjetas{
     display: flex;
-    align-items: center;
-    flex-direction: column;
-    width: 300px;
-    height: 100%;
-}
-
-
-
-img {
-    width: 20vh;
+    
 }
